@@ -1,3 +1,5 @@
+<%# Turbo's snapshot keeps the first-rendered seconds value, so Back would restart a stale countdown. %>
+<% content_for :head do %><meta name="turbo-cache-control" content="no-cache"><% end %>
 <h2>Cooldown</h2>
 <p>Keep a button unavailable for a number of seconds, with a visible countdown.</p>
 
