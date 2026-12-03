@@ -1,0 +1,51 @@
+<h2>Cooldown</h2>
+<p>Keep a button unavailable for a number of seconds, with a visible countdown.</p>
+
+<h3>Resend a verification code</h3>
+<div class="demo-box">
+  <p>Codes sent this session: <strong id="cooldown-sends"><%= session[:cooldown_sends].to_i %></strong></p>
+  <form
+    action="<%= cooldown_resend_path %>"
+    method="post"
+    data-controller="cooldown"
+    data-cooldown-seconds-value="<%= cooldown_seconds_left %>"
+    data-cooldown-duration-value="<%= DemosController::COOLDOWN_SECONDS %>"
+    data-cooldown-ready-message-value="You can request a new code now."
+    data-action="turbo:submit-start->cooldown#start"
+  >
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <button data-cooldown-target="button">
+      Resend code
+      <span data-cooldown-target="countdown" hidden></span>
+    </button>
+    <p data-cooldown-target="status" role="status"></p>
+  </form>
+</div>
+
+<p>
+  Click "Resend code": the server records the time in the session and
+  redirects back, rendering the seconds left (<%= DemosController::COOLDOWN_SECONDS %>s)
+  into <code>data-cooldown-seconds-value</code>. Reload during the countdown and
+  it carries on from where it was, not from the start. Clicking, Enter or Space
+  during the countdown sends nothing (the count above doesn't change). When it
+  ends, the status line announces that a new code can be requested.
+</p>
+
+<h3>Start without leaving the page</h3>
+<div class="demo-box">
+  <div data-controller="cooldown" data-cooldown-duration-value="5" data-cooldown-ready-message-value="Ready again.">
+    <button type="button" data-cooldown-target="button" data-action="click->cooldown#start">
+      Try it
+      <span data-cooldown-target="countdown" hidden></span>
+    </button>
+    <p data-cooldown-target="status" role="status"></p>
+  </div>
+</div>
+
+<p>
+  A <code>type="button"</code> that calls <code>start</code> directly. Tab to
+  it and press Enter: focus stays on the button through the 5-second countdown,
+  because it gets <code>aria-disabled</code> rather than <code>disabled</code>.
+  (The form above loses focus on submit: Turbo disables the submit button while
+  the request runs, and the redirect renders a new page.)
+</p>

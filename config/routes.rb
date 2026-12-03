@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
+  post "demos/cooldown/resend", to: "demos#cooldown_resend", as: :cooldown_resend
   get "demos/:id", to: "demos#show", as: :demo
 
   root "demos#index"

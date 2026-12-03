@@ -213,5 +213,15 @@ app/views/layouts/application.html.erb # sidebar nav built from DemosController:
   `·` separator between the filename and size spans (an earlier source fix
   that had never been copied over). Both re-verified live via Playwright
   with zero console errors.
+- **cooldown demo (2026-12-03)** — the first demo with a server round trip:
+  `POST /demos/cooldown/resend` (`DemosController#cooldown_resend`) records the
+  send time in the session (no database) and redirects back, and the view
+  renders the seconds left into `data-cooldown-seconds-value`, so a reload
+  mid-countdown resumes instead of restarting. The form uses
+  `turbo:submit-start->cooldown#start`; a second example is a `type="button"`
+  that calls `start` directly, to show focus staying on the button. Verified
+  live via Playwright (system Chrome): one send per click, repeats by click,
+  Enter and Space blocked, reload keeps the remaining time, the ready message
+  appears at zero, focus kept on the local button, and zero console errors.
 - **Next**: no outstanding TODOs — next work here only starts when a new
   controller is added to the source `stimulus-snippets` repo.
