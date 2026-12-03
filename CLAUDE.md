@@ -10,7 +10,8 @@ browser before/after changes in the source repo — not a production app.
 - No database (`--skip-active-record`) — every controller here is stateless/client-side
 - No JS bundler — Rails 8 importmap + Propshaft
 - No test suite — this app exists to be looked at and clicked, not asserted against
-- One route per component: `/demos/:id`, handled by `DemosController`
+- One route per component: `/demos/:id`, handled by `DemosController`; a demo
+  that needs a server round trip adds a session-backed POST (see cooldown)
 
 ## Commands
 
@@ -129,7 +130,7 @@ app/views/layouts/application.html.erb # sidebar nav built from DemosController:
   sync via an `input` listener; this demo doesn't use a same-name field
   pair, so only the debounce and scoping behavior needed verifying here.
 
-## Progress (as of 2026-06-25)
+## Progress (as of 2026-12-03)
 
 - **All 16 stimulus-snippets controllers from the previous batch have demos** — PRs #4–#7 added
   dependent-select, datetime-local, number-format, and table-sort.
@@ -213,5 +214,17 @@ app/views/layouts/application.html.erb # sidebar nav built from DemosController:
   `·` separator between the filename and size spans (an earlier source fix
   that had never been copied over). Both re-verified live via Playwright
   with zero console errors.
+- **cooldown demo (2026-12-03)** — the first demo with a server round trip:
+  `POST /demos/cooldown/resend` (`DemosController#cooldown_resend`) records the
+  send time in the session (no database) and redirects back, and the view
+  renders the seconds left into `data-cooldown-seconds-value`, so a reload
+  mid-countdown resumes instead of restarting. The view sets
+  `turbo-cache-control: no-cache` so Back re-fetches the time left instead of
+  replaying Turbo's stale snapshot. The form uses
+  `turbo:submit-start->cooldown#start`; a second example is a `type="button"`
+  that calls `start` directly, to show focus staying on the button. Verified
+  live via Playwright (system Chrome): one send per click, repeats by click,
+  Enter and Space blocked, reload keeps the remaining time, the ready message
+  appears at zero, focus kept on the local button, and zero console errors.
 - **Next**: no outstanding TODOs — next work here only starts when a new
   controller is added to the source `stimulus-snippets` repo.

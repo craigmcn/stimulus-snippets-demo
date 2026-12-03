@@ -16,6 +16,9 @@ application.register("checkbox-required", CheckboxRequiredController)
 import ClipboardController from "controllers/clipboard_controller"
 application.register("clipboard", ClipboardController)
 
+import CooldownController from "controllers/cooldown_controller"
+application.register("cooldown", CooldownController)
+
 import DatetimeLocalController from "controllers/datetime_local_controller"
 application.register("datetime-local", DatetimeLocalController)
 

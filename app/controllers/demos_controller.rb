@@ -1,9 +1,13 @@
 class DemosController < ApplicationController
+  COOLDOWN_SECONDS = 15
+
+  helper_method :cooldown_seconds_left
   DEMOS = [
     { id: "accordion", title: "Accordion" },
     { id: "character-count", title: "Character Count" },
     { id: "checkbox-required", title: "Checkbox Required" },
     { id: "clipboard", title: "Clipboard" },
+    { id: "cooldown", title: "Cooldown" },
     { id: "datetime-local", title: "Datetime Local" },
     { id: "dependent-select", title: "Dependent Select" },
     { id: "direct-upload-progress", title: "Direct Upload Progress" },
@@ -34,5 +38,24 @@ class DemosController < ApplicationController
     raise ActionController::RoutingError, "Not Found" unless @demo
 
     render @demo[:id]
+  end
+
+  # Stands in for "resend the verification code": records when it was sent in
+  # the session (no database), so a reload still renders the time left.
+  def cooldown_resend
+    if cooldown_seconds_left.zero?
+      session[:cooldown_sent_at] = Time.current.to_f
+      session[:cooldown_sends] = session[:cooldown_sends].to_i + 1
+    end
+    redirect_to demo_path("cooldown"), status: :see_other
+  end
+
+  private
+
+  def cooldown_seconds_left
+    sent_at = session[:cooldown_sent_at]
+    return 0 unless sent_at
+
+    [ (sent_at + COOLDOWN_SECONDS - Time.current.to_f).ceil, 0 ].max
   end
 end
