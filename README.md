@@ -12,10 +12,10 @@ README usage example.
 ## Run
 
 ```sh
-bin/rails server -p 3140
+bin/rails server -p 3200
 ```
 
-Visit `http://localhost:3140`.
+Visit `http://localhost:3200`.
 
 ## Adding a demo for a new controller
 
