@@ -133,9 +133,10 @@ muted `⭥` on unsorted columns; not obvious enough. Reverted to `▲`/`▼` sho
 only on the sorted column, plus a `<caption>` saying "Click a column header to
 sort by that column."
 
-## 2026-06-18 to 2026-06-21 — initial app and first demos (#3–#6)
+## 2026-06-18 to 2026-06-21 — initial app and first demos (#4–#6)
 
-Initial Rails app with the first batch of demos, then dependent-select (#4),
+The initial Rails app and its first batch of demos were committed directly
+(no PR). Then came dependent-select (#4),
 datetime-local (#5) and number-format (#6); with table-sort (#7) that covered
 all 16 controllers the source repo had at the time. Early on, the tabs underline
 picked up an unwanted border-radius and the tab labels rendered

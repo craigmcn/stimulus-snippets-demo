@@ -27,8 +27,8 @@ bin/bundler-audit          # gem vulnerability scan
 bin/importmap audit        # JS dependency vulnerability scan
 ```
 
-The port is passed on the command line rather than set in `config/puma.rb`:
-the Dockerfile's Thruster proxy forwards to Rails' default port 3000.
+The port is passed on the command line rather than changing `config/puma.rb`'s
+3000 default, which the Docker image also uses (Thruster forwards to 3000).
 
 CI (`.github/workflows/ci.yml`, Rails 8 default) runs rubocop, brakeman,
 bundler-audit, and importmap audit on PRs to `main`, plus a weekly scheduled run on `main`.
@@ -95,7 +95,9 @@ docs/HISTORY.md                       # dated write-ups per change
   app can't run.** `demo_direct_upload_controller.js` dispatches the
   `direct-upload:*` events ActiveStorage would, on a fake timer (a filename
   containing "fail" triggers the error path), and shares one element with
-  `direct-upload-progress`. `demo_form_data_controller.js` renders submitted
+  `direct-upload-progress`. When `file-preview` is on the same input, its
+  `change` action must come before the simulator's in `data-action`, or it
+  reads `input.files` after the simulator has cleared them. `demo_form_data_controller.js` renders submitted
   `FormData` so "not submitted" is visible. Use the same pattern for future
   ActiveStorage/ActionCable-driven controllers.
 - **Server round trips use the session, not a database.** cooldown's
@@ -110,6 +112,7 @@ docs/HISTORY.md                       # dated write-ups per change
 
 ## Status
 
-All stimulus-snippets controllers have demos (cooldown was the latest, #34).
+As of 2026-12-03, all 23 stimulus-snippets controllers have demos (cooldown
+was the latest, #34).
 New work here starts when a controller is added or changed in the source
 `stimulus-snippets` repo: copy it over and re-verify the affected demo.
