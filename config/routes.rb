@@ -10,6 +10,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   post "demos/cooldown/resend", to: "demos#cooldown_resend", as: :cooldown_resend
+  post "demos/unsaved-changes/save", to: "demos#unsaved_changes_save", as: :unsaved_changes_save
   get "demos/:id", to: "demos#show", as: :demo
 
   root "demos#index"

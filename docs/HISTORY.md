@@ -3,6 +3,26 @@
 Dated write-ups of what each change did and why, newest first. CLAUDE.md keeps
 only the current state; add new `/checkpoint` write-ups here instead.
 
+## 2026-12-08 — unsaved-changes with form-confirm (source #67)
+
+Synced `unsaved_changes_controller.js` from source PR #67 (issue #60): it now
+marks a Turbo form clean on `turbo:submit-start`, other forms from a `window`
+`submit` listener, and re-marks it dirty when a Turbo save fails. The demo
+page gained a "With form-confirm" section with the two layouts from #60:
+form-confirm on a wrapper, and both controllers on the form in the order
+that used to lose the guard. Both post to `POST /demos/unsaved-changes/save`
+(`DemosController#unsaved_changes_save`), which counts saves in the session
+and 303-redirects back, so Turbo's redirect visit is exercised. The page sets
+`turbo-cache-control: no-cache` because the count comes from the session.
+
+Verified live via Playwright (system Chrome, real click and Enter): Cancel
+keeps the guard in both layouts (a sidebar link prompts), Save counts one save
+and redirects back with no prompt, the original form still prompts when dirty
+and clears on Save, and there are zero console errors or warnings. With the
+previous controller swapped back in, the same script reproduced both #60 bugs
+(a prompt after a successful save in the wrapper layout; Cancel losing the
+guard with both on the form).
+
 ## 2026-12-03 — cooldown demo (#34)
 
 The first demo with a server round trip: `POST /demos/cooldown/resend`

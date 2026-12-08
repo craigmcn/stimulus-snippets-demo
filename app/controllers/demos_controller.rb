@@ -50,6 +50,13 @@ class DemosController < ApplicationController
     redirect_to demo_path("cooldown"), status: :see_other
   end
 
+  # Stands in for a Rails save: counts it in the session and redirects back,
+  # so Turbo's redirect visit is what unsaved-changes must not prompt on.
+  def unsaved_changes_save
+    session[:unsaved_changes_saves] = session[:unsaved_changes_saves].to_i + 1
+    redirect_to demo_path("unsaved-changes"), status: :see_other
+  end
+
   private
 
   def cooldown_seconds_left

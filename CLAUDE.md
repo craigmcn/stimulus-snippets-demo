@@ -15,7 +15,8 @@ go in [docs/HISTORY.md](docs/HISTORY.md), which isn't auto-loaded: add new
 - No JS bundler — Rails 8 importmap + Propshaft
 - No test suite — this app exists to be looked at and clicked, not asserted against
 - One route per component: `/demos/:id`, handled by `DemosController`; a demo
-  that needs a server round trip adds a session-backed POST (see cooldown)
+  that needs a server round trip adds a session-backed POST (see cooldown and
+  unsaved-changes)
 
 ## Commands
 
