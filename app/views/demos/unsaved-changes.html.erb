@@ -1,3 +1,5 @@
+<%# The save count comes from the session, so Back must re-fetch it, not replay Turbo's snapshot. %>
+<% content_for :head do %><meta name="turbo-cache-control" content="no-cache"><% end %>
 <h2>Unsaved Changes</h2>
 <p>Warn before navigating away from a form with unsaved edits.</p>
 
@@ -25,4 +27,63 @@
   dialog instead — that one can't be demonstrated from within the page
   itself, since browsers require the navigation to be a real, user-initiated
   one (a script-triggered reload won't show it).
+</p>
+
+<h3>With form-confirm</h3>
+<p>Saves this session: <strong id="unsaved-changes-saves"><%= session[:unsaved_changes_saves].to_i %></strong></p>
+
+<div
+  class="demo-box"
+  data-controller="form-confirm"
+  data-form-confirm-message-value="Save these changes?"
+>
+  <form
+    action="<%= unsaved_changes_save_path %>"
+    method="post"
+    data-controller="unsaved-changes"
+    data-action="submit->form-confirm#intercept"
+  >
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token, id: nil %>
+    <label for="unsaved-changes-wrapper-title">Title (form-confirm on a wrapper)</label>
+    <input id="unsaved-changes-wrapper-title" type="text" name="title">
+
+    <button type="submit">Save</button>
+  </form>
+
+  <dialog data-form-confirm-target="dialog">
+    <p data-form-confirm-target="message"></p>
+    <button type="button" data-action="click->form-confirm#proceed">Save</button>
+    <button type="button" class="secondary" data-action="click->form-confirm#cancel">Cancel</button>
+  </dialog>
+</div>
+
+<div class="demo-box">
+  <form
+    action="<%= unsaved_changes_save_path %>"
+    method="post"
+    data-controller="unsaved-changes form-confirm"
+    data-form-confirm-message-value="Save these changes?"
+    data-action="submit->form-confirm#intercept"
+  >
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token, id: nil %>
+    <label for="unsaved-changes-both-title">Title (both controllers on the form)</label>
+    <input id="unsaved-changes-both-title" type="text" name="title">
+
+    <button type="submit">Save</button>
+
+    <dialog data-form-confirm-target="dialog">
+      <p data-form-confirm-target="message"></p>
+      <button type="button" data-action="click->form-confirm#proceed">Save</button>
+      <button type="button" class="secondary" data-action="click->form-confirm#cancel">Cancel</button>
+    </dialog>
+  </form>
+</div>
+
+<p>
+  Type in either field and click "Save" (or press Enter). In the confirmation
+  dialog, "Cancel" keeps the unsaved-edits guard: a sidebar link still
+  prompts. "Save" posts to the server, which counts the save and redirects
+  back here with no unsaved-changes prompt. Both layouts behave the same.
+  Test one form at a time: another dirty form on the page will (correctly)
+  still prompt.
 </p>
