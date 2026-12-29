@@ -21,7 +21,7 @@ go in [docs/HISTORY.md](docs/HISTORY.md), which isn't auto-loaded: add new
 ## Commands
 
 ```sh
-bin/rails server -p 3200   # port from the table in ~/.claude/active_projects.md
+bin/rails server -p 3200   # port from the table in ~/.claude/reference/ports.md
 bin/rubocop                # Omakase Ruby style
 bin/brakeman               # security static analysis
 bin/bundler-audit          # gem vulnerability scan
